@@ -56,7 +56,7 @@ builder.Services.AddSwaggerGen(options =>
     options.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "DemoLogicAppApi",
-        Version = "1.0"
+        Version = "2.0"
     });
 
     options.CustomOperationIds(apiDesc =>
