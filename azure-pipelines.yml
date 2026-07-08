@@ -96,3 +96,44 @@ stages:
               slotName: 'staging-qa'
 
               package: '$(Pipeline.Workspace)/drop/**/*.zip'
+
+# =============================
+# Prod DEPLOYMENT
+# =============================
+- stage: DeployProd
+
+  displayName: Deploy to Prod
+
+  dependsOn: DeployQA
+
+  jobs:
+
+  - deployment: ProdDeploy
+
+    environment: Production
+
+    strategy:
+      runOnce:
+
+        deploy:
+
+          steps:
+
+          - download: current
+            artifact: drop
+
+          - task: AzureWebApp@1
+
+            inputs:
+
+              azureSubscription: 'myservice-connection'
+              appType: 'webApp'
+              appName: 'williamaecsazuredevopslogicapp'
+
+              deployToSlotOrASE: true
+
+              resourceGroupName: 'VisualStudioOnline-3DF1F6F028F248F890CCC6810D6D6E93'
+
+              slotName: 'production'
+
+              package: '$(Pipeline.Workspace)/drop/**/*.zip'
